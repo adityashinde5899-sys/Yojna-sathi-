@@ -1,0 +1,6 @@
+{
+  "name": "योजना साथी - Yojana Saathi",
+  "description": "सर्व सरकारी योजना एका ठिकाणी. केंद्र व महाराष्ट्र शासनाच्या योजनांची माहिती आणि घरबसल्या ऑनलाईन अर्ज करण्याची सविस्तर मार्गदर्शन प्रणाली.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
