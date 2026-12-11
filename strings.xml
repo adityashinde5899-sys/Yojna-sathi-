@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">योजना साथी</string>
+    <string name="title_activity_main">योजना साथी</string>
+    <string name="package_name">com.yojanasaathi.app</string>
+    <string name="custom_url_scheme">com.yojanasaathi.app</string>
+    <!-- IMPORTANT: Replace YOUR_APP_ID_HERE with your 10-digit AdMob App ID before building APK -->
+    <string name="admob_app_id">ca-app-pub-8133233068572576~7190239219</string>
+</resources>
