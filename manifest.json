@@ -1,0 +1,26 @@
+{
+  "short_name": "योजना साथी",
+  "name": "योजना साथी - Yojana Saathi",
+  "description": "सर्व सरकारी योजना एका ठिकाणी. केंद्र व महाराष्ट्र शासनाच्या योजनांची माहिती आणि मार्गदर्शन प्रणाली.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F6F7F2",
+  "theme_color": "#E87517",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "mr"
+}
