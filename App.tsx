@@ -15,7 +15,7 @@ import {
   PhoneCall,
   Lock
 } from 'lucide-react';
-import { Header } from './components/Header';
+import { Header } from './Header';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
