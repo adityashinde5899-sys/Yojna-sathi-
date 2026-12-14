@@ -28,7 +28,7 @@ import { Footer } from './Footer';
 import { AdMobBanner } from './AdMobBanner';
 import { AdMobInterstitial } from './AdMobInterstitial';
 import { AdMobAppOpen } from './AdMobAppOpen';
-import { admobService, PRIVACY_POLICY_URL } from './services/admob';
+import { admobService, PRIVACY_POLICY_URL } from './admob';
 import { CATEGORIES } from './data/categories';
 import {
   ALL_SCHEMES,
