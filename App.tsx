@@ -26,7 +26,7 @@ import { SchemeDetail } from './SchemeDetail';
 import { BookmarksView } from './BookmarksView';
 import { Footer } from './Footer';
 import { AdMobBanner } from './AdMobBanner';
-import { AdMobInterstitial } from './ads/AdMobInterstitial';
+import { AdMobInterstitial } from './AdMobInterstitial';
 import { AdMobAppOpen } from './ads/AdMobAppOpen';
 import { admobService, PRIVACY_POLICY_URL } from './services/admob';
 import { CATEGORIES } from './data/categories';
