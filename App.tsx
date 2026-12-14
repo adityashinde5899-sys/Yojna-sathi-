@@ -21,8 +21,8 @@ import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SearchBar } from './SearchBar';
 import { CategoryGrid } from './CategoryGrid';
-import { SchemeCard } from './SchemeCard';
-import { SchemeDetail } from './SchemeDetail';
+import { Schemecard } from './Schemecard';
+import { Schemedetail } from './Schemedetail';
 import { BookmarksView } from './BookmarksView';
 import { Footer } from './Footer';
 import { AdMobBanner } from './AdMobBanner';
@@ -36,7 +36,7 @@ import {
   getSchemeById,
   getPopularSchemes,
   searchSchemes
-} from './schemes';
+} from './Schemes';
 import { Scheme, ViewMode } from './types';
 
 export default function App() {
