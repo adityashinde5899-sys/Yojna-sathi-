@@ -25,7 +25,7 @@ import { SchemeCard } from './SchemeCard';
 import { SchemeDetail } from './SchemeDetail';
 import { BookmarksView } from './BookmarksView';
 import { Footer } from './Footer';
-import { AdMobBanner } from './ads/AdMobBanner';
+import { AdMobBanner } from './AdMobBanner';
 import { AdMobInterstitial } from './ads/AdMobInterstitial';
 import { AdMobAppOpen } from './ads/AdMobAppOpen';
 import { admobService, PRIVACY_POLICY_URL } from './services/admob';
