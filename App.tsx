@@ -36,7 +36,7 @@ import {
   getSchemeById,
   getPopularSchemes,
   searchSchemes
-} from './data/schemes';
+} from './schemes';
 import { Scheme, ViewMode } from './types';
 
 export default function App() {
