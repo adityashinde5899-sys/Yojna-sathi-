@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { Category } from '../types';
 const CATEGORIES: any[] = [];
-import { getSchemesByCategory } from '../data/schemes';
+const getSchemesByCategory = (_categoryId: string): any[] => [];
 
 interface CategoryGridProps {
   onSelectCategory: (categoryId: string) => void;
