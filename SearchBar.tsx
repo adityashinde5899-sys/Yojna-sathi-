@@ -1,6 +1,6 @@
 import React from 'react';
 import { Search, X, Sparkles, SlidersHorizontal } from 'lucide-react';
-import { CATEGORIES } from '../data/categories';
+import { CATEGORIES } from '/categories';
 
 interface SearchBarProps {
   query: string;
