@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Info, ExternalLink, WifiOff } from 'lucide-react';
-import {
-  ADMOB_AD_UNITS,
-  WEB_PREVIEW_CREATIVES,
-  admobService
-} from '../../services/admob';
-
+const ADMOB_AD_UNITS: any = {};
+const WEB_PREVIEW_CREATIVES: any = {};
+const admobService: any = {
+  showBanner: async () => {},
+  hideBanner: async () => {},
+  removeBanner: async () => {},
+};
 export const AdMobBanner: React.FC = () => {
   const [creativeIndex, setCreativeIndex] = useState(0);
   const [isOnline, setIsOnline] = useState(() =>
