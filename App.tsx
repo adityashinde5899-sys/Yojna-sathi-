@@ -30,15 +30,12 @@ import { AdMobInterstitial } from './AdMobInterstitial';
 import { AdMobAppOpen } from './AdMobAppOpen';
 import { admobService, PRIVACY_POLICY_URL } from './admob';
 import { CATEGORIES } from './categories';
-import {
-  ALL_SCHEMES,
-  getSchemesByCategory,
-  getSchemeById,
-  getPopularSchemes,
-  searchSchemes
-} from './Schemes';
 import { Scheme, ViewMode } from './types';
-
+const ALL_SCHEMES: Scheme[] = [];
+const getSchemesByCategory = (_categoryId: string): Scheme[] => [];
+const getSchemeById = (_id: string): Scheme | undefined => undefined;
+const getPopularSchemes = (): Scheme[] => [];
+const searchSchemes = (_query: string, _categoryId?: string): Scheme[] => [];
 export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('home');
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
