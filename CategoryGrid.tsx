@@ -11,7 +11,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { Category } from '../types';
-import { CATEGORIES } from '../data/categories';
+const CATEGORIES: any[] = [];
 import { getSchemesByCategory } from '../data/schemes';
 
 interface CategoryGridProps {
