@@ -33,15 +33,21 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android || true
 
-      - name: Setup Gradle Wrapper
+      -       - name: Setup Gradle Wrapper
         run: |
-          if [ -d "android" ] && [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ]; then
-            mkdir -p /tmp/gw && cd /tmp/gw
-            gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
+          mkdir -p /tmp/gw && cd /tmp/gw
+          gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
+          if [ ! -f "$GITHUB_WORKSPACE/gradle/wrapper/gradle-wrapper.jar" ]; then
+            mkdir -p "$GITHUB_WORKSPACE/gradle/wrapper"
+            cp gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/gradle/wrapper/"
+            cp gradle/wrapper/gradle-wrapper.properties "$GITHUB_WORKSPACE/gradle/wrapper/" || true
+          fi
+          if [ -d "$GITHUB_WORKSPACE/android" ] && [ ! -f "$GITHUB_WORKSPACE/android/gradle/wrapper/gradle-wrapper.jar" ]; then
             mkdir -p "$GITHUB_WORKSPACE/android/gradle/wrapper"
             cp gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/android/gradle/wrapper/"
             cp gradle/wrapper/gradle-wrapper.properties "$GITHUB_WORKSPACE/android/gradle/wrapper/" || true
           fi
+        
 
       - name: Build APK
         run: |
