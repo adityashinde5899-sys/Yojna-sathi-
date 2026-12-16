@@ -33,7 +33,7 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android || true
 
-      -       - name: Build APK
+      - name: Build APK
         run: |
           if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
             gradle assembleDebug --no-daemon
@@ -43,7 +43,6 @@ jobs:
             echo "Gradle project not found"
             exit 1
           fi
-          
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
