@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -41,7 +41,7 @@ jobs:
           fi
           for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
             if [ -f "$f" ]; then
-              sed -i '/capacitor-android/d; /capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' "$f" || true
+              sed -i '/capacitor-cordova-android-plugins/d; /capacitor-android/d; /capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' "$f" || true
             fi
           done
           if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
