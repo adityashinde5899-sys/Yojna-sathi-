@@ -43,7 +43,7 @@ jobs:
                     if [ -d "android" ]; then
             cd android && gradle assembleDebug --no-daemon
           elif [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
-            gradle assembleDebug --no-daemon
+            cd android && gradle assembleDebug --no-daemon
           else
             echo "Gradle project not found"
             exit 1
