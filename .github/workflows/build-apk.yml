@@ -35,12 +35,15 @@ jobs:
 
       - name: Build APK
         run: |
-          if [ -f "capacitor.settings.gradle" ]; then
-            sed -i '/capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' capacitor.settings.gradle || true
+          if [ ! -d "android" ]; then
+            npx cap add android || true
+            npx cap sync android || true
           fi
-          if [ -f "android/capacitor.settings.gradle" ]; then
-            sed -i '/capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' android/capacitor.settings.gradle || true
-          fi
+          for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
+            if [ -f "$f" ]; then
+              sed -i '/capacitor-android/d; /capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' "$f" || true
+            fi
+          done
           if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
             gradle assembleDebug --no-daemon
           elif [ -d "android" ]; then
