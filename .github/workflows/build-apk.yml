@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      -       - name: Build web app
+      - name: Build web app
         run: npm run build
 
       - name: Sync Capacitor
@@ -49,10 +49,10 @@ jobs:
             echo "Gradle project not found"
             exit 1
           fi
-          
-              - name: Upload APK
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
           path: "**/*.apk"
-        
+          
