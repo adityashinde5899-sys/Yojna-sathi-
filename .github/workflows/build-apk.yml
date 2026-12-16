@@ -1,4 +1,4 @@
-name: Build Android APK
+Name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -33,14 +33,29 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android || true
 
+      - name: Setup Gradle Wrapper
+        run: |
+          if [ -d "android" ] && [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ]; then
+            cd android && gradle wrapper --gradle-version 8.7 --distribution-type bin
+          elif [ ! -f "gradle/wrapper/gradle-wrapper.jar" ] && [ -f "build.gradle" ]; then
+            gradle wrapper --gradle-version 8.7 --distribution-type bin
+          fi
+
       - name: Build APK
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x ./gradlew
+            if [ ! -f "gradle/wrapper/gradle-wrapper.jar" ]; then
+              gradle wrapper --gradle-version 8.7 --distribution-type bin
+            fi
             ./gradlew assembleDebug
           elif [ -f "./android/gradlew" ]; then
             chmod +x ./android/gradlew
-            cd android && ./gradlew assembleDebug
+            cd android
+            if [ ! -f "gradle/wrapper/gradle-wrapper.jar" ]; then
+              gradle wrapper --gradle-version 8.7 --distribution-type bin
+            fi
+            ./gradlew assembleDebug
           else
             echo "Gradle wrapper not found"
             exit 1
