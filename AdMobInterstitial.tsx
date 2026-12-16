@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { X, Info, ExternalLink, Sparkles } from 'lucide-react';
-import { ADMOB_AD_UNITS } from '../../services/admob';
+const ADMOB_AD_UNITS: any = {};
+const admobService: any = {
+  showInterstitial: async () => {},
+  prepareInterstitial: async () => {},
+  loadInterstitial: async () => {},
+};
 
 interface AdMobInterstitialProps {
   isOpen: boolean;
