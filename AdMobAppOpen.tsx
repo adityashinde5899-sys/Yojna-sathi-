@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
-import { ADMOB_AD_UNITS } from '../../services/admob';
+const ADMOB_AD_UNITS: any = {};
+const admobService: any = {
+  showAppOpen: async () => {},
+  loadAppOpen: async () => {},
+};
 
 interface AdMobAppOpenProps {
   isOpen: boolean;
