@@ -30,7 +30,7 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      -       - name: Sync Capacitor
+      -      - name: Sync Capacitor
         run: npx cap sync android || true
 
       - name: Build APK
@@ -41,7 +41,6 @@ jobs:
           if [ -f "android/capacitor.settings.gradle" ]; then
             sed -i '/capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' android/capacitor.settings.gradle || true
           fi
-          
           if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
             gradle assembleDebug --no-daemon
           elif [ -d "android" ]; then
@@ -50,7 +49,7 @@ jobs:
             echo "Gradle project not found"
             exit 1
           fi
-
+          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
