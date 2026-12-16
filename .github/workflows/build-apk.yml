@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build web app
+      -       - name: Build web app
         run: npm run build
 
       - name: Sync Capacitor
@@ -35,7 +35,13 @@ jobs:
 
       - name: Build APK
         run: |
-           if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
+          if [ -f "capacitor.settings.gradle" ]; then
+            sed -i '/capacitor-splash-screen/d; /capacitor-app/d' capacitor.settings.gradle || true
+          fi
+          if [ -f "android/capacitor.settings.gradle" ]; then
+            sed -i '/capacitor-splash-screen/d; /capacitor-app/d' android/capacitor.settings.gradle || true
+          fi
+          if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
             gradle assembleDebug --no-daemon
           elif [ -d "android" ]; then
             cd android && gradle assembleDebug --no-daemon
@@ -44,8 +50,7 @@ jobs:
             exit 1
           fi
           
-
-      - name: Upload APK
+              - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
