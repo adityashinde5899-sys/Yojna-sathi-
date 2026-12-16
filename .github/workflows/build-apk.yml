@@ -44,15 +44,15 @@ jobs:
               sed -i '/capacitor-cordova-android-plugins/d; /capacitor-android/d; /capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' "$f" || true
             fi
           done
-          if [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
-            gradle assembleDebug --no-daemon
-          elif [ -d "android" ]; then
+                    if [ -d "android" ]; then
             cd android && gradle assembleDebug --no-daemon
+          elif [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
+            gradle assembleDebug --no-daemon
           else
             echo "Gradle project not found"
             exit 1
           fi
-
+        
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
