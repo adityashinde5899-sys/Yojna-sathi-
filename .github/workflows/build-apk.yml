@@ -33,7 +33,7 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android || true
 
-      -       - name: Build APK
+      - name: Build APK
         run: |
           if [ -f "capacitor.settings.gradle" ]; then
             sed -i '/capacitor-splash-screen/d' capacitor.settings.gradle || true
