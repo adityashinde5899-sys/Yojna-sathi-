@@ -34,7 +34,7 @@ jobs:
         run: npx cap sync android || true
       - name: Build APK
         run: | 
-              if [ ! -d "android" ]; then npx cap add android; fi
+          if [ ! -d "android" ]; then npx cap add android; fi
                             
           if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g' android/build.gradle || true; fi                                
           for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
