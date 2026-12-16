@@ -35,7 +35,10 @@ jobs:
 
       - name: Build APK
         run: |
-         if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then
+             if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then
+            sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g; s/id "com.android.application" version "[0-9.]*"/id "com.android.application" version "8.7.3"/g; s/id '\''com.android.application'\'' version '\''[0-9.]*'\''/id '\''com.android.application'\'' version '\''8.7.3'\''/g' android/build.gradle || true
+          fi
+          if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then
             sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g; s/id "com.android.application" version "[0-9.]*"/id "com.android.application" version "8.7.3"/g; s/id '\''com.android.application'\'' version '\''[0-9.]*'\''/id '\''com.android.application'\'' version '\''8.7.3'\''/g' android/build.gradle || true
           fi
           
