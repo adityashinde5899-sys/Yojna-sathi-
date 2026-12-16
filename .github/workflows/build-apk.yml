@@ -35,10 +35,10 @@ jobs:
 
       - name: Build APK
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android || true
-            npx cap sync android || true
+         if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then
+            sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g; s/id "com.android.application" version "[0-9.]*"/id "com.android.application" version "8.7.3"/g; s/id '\''com.android.application'\'' version '\''[0-9.]*'\''/id '\''com.android.application'\'' version '\''8.7.3'\''/g' android/build.gradle || true
           fi
+          
           for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
             if [ -f "$f" ]; then
               sed -i '/capacitor-cordova-android-plugins/d; /capacitor-android/d; /capacitor-splash-screen/d; /capacitor-app/d; /capacitor-status-bar/d' "$f" || true
