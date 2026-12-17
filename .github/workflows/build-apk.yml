@@ -54,9 +54,9 @@ jobs:
             fi
           done
                     if [ -d "android" ]; then
-            cd android && gradle assembleDebug --no-daemon
+          if [ -f "node_modules/@capacitor-community/admob/android/build.gradle" ]; then sed -i "s/dependencies {/dependencies {\n    implementation project(':capacitor-android')/" node_modules/@capacitor-community/admob/android/build.gradle || true; fi            cd android && gradle assembleDebug --no-daemon
           elif [ -f "build.gradle" ] || [ -f "build.gradle.kts" ]; then
-            cd android && gradle assembleDebug --no-daemon
+          cd android && gradle assembleDebug --no-daemon
           else
             echo "Gradle project not found"
             exit 1
