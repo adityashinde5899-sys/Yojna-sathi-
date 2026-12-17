@@ -42,8 +42,9 @@ jobs:
           if [ -f "android/app/capacitor.build.gradle" ]; then sed -i '/capacitor-app/d' android/app/capacitor.build.gradle || true; fi
           if [ -f "android/app/capacitor.build.gradle" ]; then sed -i "/project(':/d" android/app/capacitor.build.gradle || true; fi
           mkdir -p android/app/src/main/res/values && printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="colorPrimary">#16A34A</color>\n  <color name="colorPrimaryDark">#15803D</color>\n  <color name="colorAccent">#F97316</color>\n</resources>\n' > android/app/src/main/res/values/colors.xml
-                    
+          for g in android/build.gradle android/app/build.gradle android/app/capacitor.build.gradle; do [ -f "$g" ] && sed -i 's/21/17/g' "$g" || true; done
           for g in android/build.gradle android/app/build.gradle android/app/capacitor.build.gradle; do [ -f "$g" ] && sed -i '/flatDir/,/}/d' "$g" || true; done
+          
           if [ -f "node_modules/@capacitor-community/admob/android/build.gradle" ]; then sed -i '/capacitor-android/d' node_modules/@capacitor-community/admob/android/build.gradle || true; fi
           if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g' android/build.gradle || true; fi                                
           for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
