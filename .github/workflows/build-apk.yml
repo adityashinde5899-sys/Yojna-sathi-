@@ -41,6 +41,7 @@ jobs:
           if [ -f "android/app/build.gradle" ]; then sed -i '/capacitor-cordova-android-plugins/d' android/app/build.gradle || true; fi
           if [ -f "android/app/capacitor.build.gradle" ]; then sed -i '/capacitor-app/d' android/app/capacitor.build.gradle || true; fi
           if [ -f "android/app/capacitor.build.gradle" ]; then sed -i "/project(':/d" android/app/capacitor.build.gradle || true; fi
+          if [ -f "node_modules/@capacitor-community/admob/android/build.gradle" ]; then sed -i '/capacitor-android/d' node_modules/@capacitor-community/admob/android/build.gradle || true; fi
           if [ -d "android/build.gradle" ] || [ -f "android/build.gradle" ]; then sed -i 's/com.android.tools.build:gradle:[0-9.]*/com.android.tools.build:gradle:8.7.3/g' android/build.gradle || true; fi                                
           for f in settings.gradle settings.gradle.kts capacitor.settings.gradle android/settings.gradle android/settings.gradle.kts android/capacitor.settings.gradle; do
             if [ -f "$f" ]; then
